@@ -100,6 +100,7 @@ services:
       - ./:/usr/src/app
     environment:
       - PORT=3000
+      - NODE_ENV=development
       - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/notifications
       - KAFKA_BROKERS=kafka:9092
       - REDIS_URL=redis://redis:6379
@@ -109,7 +110,7 @@ services:
       - redis
     ports:
       - '3000:3000'
-    command: ['sh', '-c', 'tail -f /dev/null']
+    command: ['sh', '-c', 'npm ci && npm run start:dev']
 
   worker:
     image: node:20-alpine
